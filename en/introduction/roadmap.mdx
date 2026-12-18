@@ -1,0 +1,40 @@
+---
+title: "Roadmap"
+description: "Product priority order for Decepticon. Status is separate from the order."
+---
+
+This is the product priority order. It is linear. A later item does not ship ahead of an earlier one.
+
+<Note>
+  Status below is the public source state, not a release date. Merging preparatory work does not release the next item.
+</Note>
+
+<Steps>
+  <Step title="Port Decepticon to Rust">
+    In progress. The installable OSS release is still the Python CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview, not the installer default.
+  </Step>
+  <Step title="Migrate the agent runtime to Quantum Agent">
+    The same cutover as the Rust port, not a second rewrite after it. [Quantum Agent](https://github.com/BitterSecurity/quantum-agent) is the public Rust graph runtime. The v3.0.0 gate is [Decepticon #1254](https://github.com/BitterSecurity/Decepticon/issues/1254): measured parity with the current CLI and local Docker workflows, then switch the Compose default off Python LangGraph. Default Compose still uses Python.
+  </Step>
+  <Step title="Release the desktop app">
+    A Tauri work shell lives in `clients/desktop` and attaches to the local Rust `work_server`. It is not in the OSS installer. The current OSS runtime does not yet answer intake turns or authorize a run from that shell, so this is not a release.
+  </Step>
+  <Step title="Release the mobile app">
+    Not started in the public tree. There is no `clients/mobile` directory and no mobile repository under Bitter Security.
+  </Step>
+  <Step title="Integrate Decepticon and AutoBot">
+    Build a non-human, AI-native security system by integrating [Decepticon](https://github.com/BitterSecurity/Decepticon) and [AutoBot](https://github.com/BitterSecurity/AutoBot). The mechanism is evolutionary: continuous offensive and defensive interaction, not a one-shot report. AutoBot is a separate pre-release project. The Rust Quantum server does not yet register the `autobot` graph ([Decepticon #1301](https://github.com/BitterSecurity/Decepticon/issues/1301)). This stays last. It cannot run on the new runtime until that registration exists.
+  </Step>
+</Steps>
+
+## What this order replaces
+
+These are not the current priority, including where earlier pages listed them as next:
+
+- A self-hosted web workspace is not a release ahead of the desktop app. The site preview is not the OSS installer.
+- Cross-engagement learning, a community plugin registry, and multi-stack federation are not this roadmap.
+- The shipped Vulnresearch pipeline is not priority 5. Priority 5 is the Decepticon and AutoBot system. The defense-closing half of the [Offensive Vaccine pipeline](/en/features/offensive-vaccine-pipeline) stays planned, and it does not jump this order.
+
+## What you can install today
+
+The [latest OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) is the terminal CLI and its Docker Compose stack. Rust, desktop, and mobile are not that installer.
