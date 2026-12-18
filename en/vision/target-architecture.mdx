@@ -3,10 +3,10 @@ title: "Target Architecture"
 description: "Where Decepticon is — the multi-agent hybrid that landed, and where it goes next."
 ---
 
-This page used to describe a future refactoring. The refactoring is **done**. What follows is the architectural target as it stands today, plus the horizons we're still climbing toward.
+This page describes the multi-agent architecture of the installable Python runtime. That refactoring landed. It is not the Rust port, and it is not the Quantum Agent cutover. Those are the first two items on the [roadmap](/en/introduction/roadmap).
 
 <Note>
-  Living document. The shipped architecture below is current at the time of writing. The "What's Next" section describes ongoing direction, not commitments.
+  The shipped sections below describe the installable Python runtime. Product priority is the [roadmap](/en/introduction/roadmap). That order is linear, and it is not a release commitment.
 </Note>
 
 ## What We Solved
@@ -86,7 +86,7 @@ Across-session memory is solved by a **Neo4j-backed knowledge graph**, owned by 
 
 ## Human in the Loop (Shipped)
 
-The operator is the ultimate decision-maker. The HITL middleware wires LangGraph's native interrupt pattern so the agent can pause for approval on consequential actions:
+The operator is the ultimate decision-maker. On the installable Python runtime, the HITL middleware wires LangGraph's native interrupt pattern so the agent can pause for approval on consequential actions:
 
 - **Real-time visibility** — Operators see every tool call, its reasoning, and what the agent plans next, streamed over SSE.
 - **Intervention at any moment** — Pause to assess, redirect strategy, override specific decisions, or provide feedback that shapes subsequent behavior.
@@ -98,23 +98,22 @@ The operator is the ultimate decision-maker. The HITL middleware wires LangGraph
 
 ## What's Next
 
-The shipped architecture is solid. Open horizons:
+Product priority is linear. Status and the items this order replaces are on the [roadmap](/en/introduction/roadmap).
 
 <Steps>
-  <Step title="Offensive Vaccine — closing the defensive loop">
-    `blue_cell` (defense agent) is in OSS today. The next horizon is the full attack → defend → verify loop: red findings drive blue patches, blue patches re-run the red path, and the delta is published as a vaccine signature.
+  <Step title="Port Decepticon to Rust">
+    Opt-in source preview. Not the installer default.
   </Step>
-  <Step title="Cross-engagement learning">
-    Engagement-scoped graphs are the baseline. The next layer is anonymized cross-engagement signals — "this RCE pattern has been seen in three other engagements" — without violating tenant isolation.
+  <Step title="Migrate the agent runtime to Quantum Agent">
+    The same cutover as the Rust port. The v3.0.0 parity gate, not a later rewrite.
   </Step>
-  <Step title="Plugin economy">
-    Standard + vulnresearch bundles ship today. SDK is published; the next step is a community plugin registry so third-party operators (DFIR teams, bug-bounty automators, mobile specialists) extend Decepticon without forking core.
+  <Step title="Release the desktop app">
+    A Tauri work shell exists. Not released.
   </Step>
-  <Step title="Multi-stack federation">
-    `DECEPTICON_STACK_NAME` already supports multiple stacks on one host. Federation across hosts (one orchestrator, sandboxes in many regions) is the next scaling axis for distributed engagements.
+  <Step title="Release the mobile app">
+    Not started in the public tree.
+  </Step>
+  <Step title="Integrate Decepticon and AutoBot">
+    A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction. Not a current product mode.
   </Step>
 </Steps>
-
-<Info>
-  This roadmap is not linear — horizons overlap and inform each other. The architecture is an iterative process, much like the offensive operations Decepticon itself performs.
-</Info>
