@@ -75,9 +75,12 @@ try {
   problems.push(`docs.json: cannot read or parse configuration: ${error.message}`);
 }
 const navLangs = Array.isArray(docs?.navigation?.languages) ? docs.navigation.languages : [];
+if (navLangs.some((entry) => typeof entry?.language !== "string" || !entry.language.trim())) {
+  problems.push("docs.json: invalid navigation language entry");
+}
 const navPages = {};
 for (const lang of LANGS) {
-  const entries = navLangs.filter((l) => l.language === lang);
+  const entries = navLangs.filter((l) => l?.language === lang);
   if (entries.length !== 1) problems.push(`docs.json: expected one "${lang}" navigation entry, found ${entries.length}`);
   const routes = new Map();
   collectPages(entries[0], lang, routes);

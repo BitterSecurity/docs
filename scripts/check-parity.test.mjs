@@ -20,6 +20,13 @@ function check(t, change, args = []) {
   return spawnSync(process.execPath, [script, root, ...args], { encoding: 'utf8' });
 }
 
+test('null navigation entries produce a machine-readable failure without a trace', t => {
+  const result = check(t, (_, languages) => languages.push(null), ['--json']);
+  assert.equal(result.status, 1);
+  assert.deepEqual(JSON.parse(result.stdout), { schema_version: 1, status: 'fail', errors: 1 });
+  assert.equal(result.stderr, '');
+});
+
 test('translated group labels and optional leading slashes are valid', t => {
   const result = check(t, pages => { pages[0] = 'ko/privacy'; });
   assert.equal(result.status, 0, result.stderr);
