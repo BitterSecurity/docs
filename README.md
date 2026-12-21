@@ -3,6 +3,15 @@
 Source for the Decepticon documentation by Bitter Security, built with [Mintlify](https://mintlify.com).
 Site config and navigation live in `docs.json`; pages are MDX under `en/` and `ko/` (kept 1:1).
 
+## Read the docs
+
+Visit the [published documentation](https://docs.decepticon.red/). If the site is
+unavailable, read the [English overview source](https://github.com/BitterSecurity/docs/blob/main/en/introduction/overview.mdx)
+or browse the [English](https://github.com/BitterSecurity/docs/tree/main/en) and
+[Korean](https://github.com/BitterSecurity/docs/tree/main/ko) source pages on GitHub.
+GitHub displays MDX source rather than the fully rendered site, and site-relative
+links may not work there.
+
 ## Preview locally
 
 ```bash
@@ -11,7 +20,7 @@ npx mintlify@latest dev
 
 ## Running checks
 
-CI runs **locally** (we don't use paid GitHub Actions minutes), so run this before opening a PR:
+The primary documentation checks run **locally**, so run this before opening a PR:
 
 ```bash
 scripts/ci.sh
@@ -53,3 +62,19 @@ full code-example equivalence review.
 When you add a page, add both `en/<path>.mdx` and `ko/<path>.mdx` and list both in `docs.json`.
 
 `.github/workflows/docs-ci.yml` (optional) runs the same script on pull requests if Actions is ever enabled.
+
+## Public availability
+
+The separate `docs-availability` workflow checks the public HTTPS root and English
+overview every six hours and on manual dispatch; it does not run on pull requests.
+It requires Actions to be enabled. Each request has a 15-second overall deadline,
+follows at most three same-origin redirects, and checks HTTP status, HTML and
+documentation markers. Run `node scripts/check-availability.mjs` manually or
+`node --test scripts/check-availability.test.mjs` for offline local fixtures.
+
+A successful Mintlify deployment only confirms deployment, not that the custom
+domain is reachable. If availability fails, inspect the reported transport,
+HTTP, redirect or content failure; check from another network and review Mintlify
+custom-domain status, DNS, TLS certificate and provider logs with the responsible
+domain or hosting operator. The check does not change production settings.
+The content check is a lightweight sentinel, not a full browser rendering test.
