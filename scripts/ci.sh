@@ -9,7 +9,7 @@
 #   MINTLIFY_VERSION  mintlify CLI version for npx (default: pinned below; "latest" also works)
 #   CI_OUT_ROOT       where log dirs go (default: /workspace/out locally, ./ci-logs under $CI)
 #
-# Logs: $CI_OUT_ROOT/local-ci-<short-sha>/{validate,broken-links,parity}.log + summary.txt
+# Logs: $CI_OUT_ROOT/local-ci-<short-sha>/{validate,broken-links,parity,parity-tests}.log + summary.txt
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
@@ -41,6 +41,7 @@ run_step() {
 run_step validate     "${MINT[@]}" validate
 run_step broken-links "${MINT[@]}" broken-links
 run_step parity       node scripts/check-parity.mjs
+run_step parity-tests node --test scripts/check-parity.test.mjs
 
 {
   echo "docs local CI @ ${SHA}  ($(date '+%Y-%m-%d %H:%M:%S %Z'))"
