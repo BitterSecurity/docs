@@ -206,5 +206,11 @@
       "discord": "https://discord.gg/TZUYsZgrRG",
       "x": "https://x.com/v1b3xor"
     }
+  },
+  "integrations": {
+    "posthog": {
+      "apiKey": "phc_CErhbeX7pP3rqXdymEzBxG3V3jLaUawANGZQNGuD2urX",
+      "sessionRecording": false
+    }
   }
 }
